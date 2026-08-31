@@ -26,7 +26,7 @@ export default function Footer() {
             <FaGithub size={18} />
           </a>
           <a
-            href="https://www.linkedin.com/in/khadarabadkailash"
+            href="https://www.linkedin.com/in/khadarabad-kailash/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

@@ -34,7 +34,7 @@ export default function Resume() {
                 <Mail size={15} className="text-[#b91c1c]" /> kailashkbc2@gmail.com
               </a>
               <a
-                href="https://www.linkedin.com/in/khadarabadkailash"
+                href="https://www.linkedin.com/in/khadarabad-kailash/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-[#1c1917] underline decoration-[#e7e1d5] underline-offset-4 hover:text-[#b91c1c]"

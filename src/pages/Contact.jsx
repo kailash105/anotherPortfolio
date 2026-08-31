@@ -152,7 +152,7 @@ export default function Contact() {
                 </h3>
                 <div className="mt-4 flex items-center gap-3">
                   <a
-                    href="https://www.linkedin.com/in/khadarabadkailash"
+                    href="https://www.linkedin.com/in/khadarabad-kailash/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e7e1d5] bg-[#fbf9f5] text-[#1c1917] transition-all hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"

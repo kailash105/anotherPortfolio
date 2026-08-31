@@ -103,7 +103,7 @@ export default function Hero() {
                 {[
                   { icon: FaEnvelope, link: "mailto:kailashkbc2@gmail.com", label: "Email" },
                   { icon: FaGithub, link: "https://github.com/kailash105", label: "GitHub" },
-                  { icon: FaLinkedin, link: "https://www.linkedin.com/in/khadarabadkailash", label: "LinkedIn" },
+                  { icon: FaLinkedin, link: "https://www.linkedin.com/in/khadarabad-kailash/", label: "LinkedIn" },
                 ].map(({ icon: Icon, link, label }) => (
                   <a
                     key={label}
