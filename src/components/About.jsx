@@ -1,6 +1,4 @@
-import React, { useCallback } from "react";
-import Particles from "@tsparticles/react";
-import { loadSlim } from "@tsparticles/slim";
+import React from "react";
 import { motion } from "framer-motion";
 import {
   FaGithub,
@@ -11,115 +9,89 @@ import {
 } from "react-icons/fa6";
 
 export default function About() {
-  const particlesInit = useCallback(async (engine) => {
-    await loadSlim(engine);
-  }, []);
-
-  const roles = ["AI Engineer", "Frontend Dev", "Cloud Architect"];
+  const roles = [
+    "Software Development Engineer",
+    "Full-Stack Engineering",
+    "Applied AI/ML",
+    "CS Research",
+  ];
 
   return (
-    <section id="about" className="relative w-full overflow-hidden bg-white py-16 sm:py-24 lg:py-32 font-sans selection:bg-[#e62429] selection:text-white">
-      {/* --- BACKGROUND EFFECTS --- */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-10%] right-[-5%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-red-50 rounded-full blur-3xl opacity-60" />
-        <div className="absolute bottom-[-10%] left-[-5%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-gray-50 rounded-full blur-3xl opacity-80" />
-      </div>
-
-      <Particles
-        id="about-particles"
-        init={particlesInit}
-        options={{
-          fullScreen: { enable: false },
-          background: { color: { value: "transparent" } },
-          fpsLimit: 60,
-          particles: {
-            number: { value: 20, density: { enable: true, area: 800 } },
-            color: { value: ["#e62429", "#cbd5e1"] },
-            shape: { type: "circle" },
-            opacity: { value: 0.3 },
-            size: { value: 3, random: true },
-            move: { enable: true, speed: 0.8, direction: "none", random: true, straight: false, outModes: "out" },
-          },
-        }}
-        className="absolute inset-0 z-0 pointer-events-none"
-      />
-
-      {/* --- CONTAINER --- */}
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        
-        {/* Mobile Section Title (Visible only on small screens) */}
-        <div className="lg:hidden flex items-center gap-3 mb-10">
-          <div className="h-[2px] w-8 bg-[#e62429]"></div>
-          <span className="text-[#e62429] font-bold uppercase tracking-widest text-sm">About Me</span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* --- LEFT / TOP: IMAGE --- */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
+    <section
+      id="about"
+      className="relative w-full overflow-hidden bg-[#f5f0e6] py-24 font-sans text-[#1c1917] sm:py-32"
+    >
+      <div className="container relative z-10 mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT: IMAGE & BADGE */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-5 flex justify-center relative w-full mt-4 lg:mt-0"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="relative flex w-full justify-center lg:col-span-5"
           >
-            <div className="relative w-full max-w-[280px] sm:max-w-[360px] xl:max-w-[420px]">
-              {/* Decorative background curve */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[115%] bg-gradient-to-b from-[#e62429]/5 to-gray-100/50 rounded-t-full rounded-b-[40px] -z-10 shadow-sm border border-white/50 backdrop-blur-sm" />
-              
-              <img
-                src="/KailashKK.png"
-                alt="Kailash Khadarabad"
-                className="w-full h-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 z-10 relative saturate-[1.1]"
-              />
+            <div className="relative w-full max-w-[280px] sm:max-w-[350px] xl:max-w-[400px]">
+              <div className="absolute -inset-3 rotate-2 rounded-[2.5rem] bg-[#e9e1d3] border border-[#d6ccbd]" />
+
+              <div className="relative z-10 overflow-hidden rounded-[2rem] border border-[#e7e1d5] bg-white p-3 shadow-xl">
+                <img
+                  src="/KailashKK.png"
+                  alt="Kailash Khadarabad"
+                  className="w-full rounded-[1.5rem] object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </div>
 
               {/* Floating Badge */}
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="absolute bottom-4 sm:bottom-8 -left-4 sm:-left-10 bg-white/90 backdrop-blur-md p-3 sm:p-4 rounded-2xl shadow-2xl border border-gray-100/50 z-20 flex items-center gap-3 sm:gap-4 pointer-events-none"
+                transition={{ delay: 0.3, duration: 0.5 }}
+                className="absolute -bottom-5 -left-5 z-20 flex items-center gap-3.5 rounded-2xl border border-[#e7e1d5] bg-white p-4 shadow-xl sm:-left-8"
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-tr from-[#e62429] to-red-400 rounded-full flex flex-shrink-0 items-center justify-center text-white shadow-inner">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#b91c1c] text-white shadow-sm">
                   <FaRocket size={18} />
                 </div>
                 <div>
-                  <p className="text-[10px] sm:text-xs text-gray-500 uppercase font-bold tracking-wider leading-tight">Professional</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-zinc-900 leading-tight">Freelancer</p>
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#b91c1c]">
+                    Current Role
+                  </p>
+                  <p className="font-serif text-sm font-bold text-[#1c1917]">
+                    SDE I @ VassarDigital.ai
+                  </p>
                 </div>
               </motion.div>
             </div>
           </motion.div>
 
-          {/* --- RIGHT / BOTTOM: CONTENT --- */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
+          {/* RIGHT: EXECUTIVE SUMMARY & DETAILS */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8"
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+            className="flex flex-col justify-center space-y-6 lg:col-span-7 sm:space-y-8"
           >
-            {/* Desktop Section Title */}
-            <div className="hidden lg:flex items-center gap-4">
-              <div className="h-[2px] w-12 bg-[#e62429]"></div>
-              <span className="text-[#e62429] font-bold uppercase tracking-widest text-sm">About Me</span>
+            <div className="flex items-center gap-3">
+              <div className="h-px w-10 bg-[#b91c1c]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#b91c1c]">
+                About Me
+              </span>
             </div>
 
-            <div className="space-y-4">
-              <h2 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-zinc-900 tracking-tight leading-[1.15]">
-                Transforming ideas into <br className="hidden xl:block"/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e62429] to-red-500">
-                  Intelligent Systems.
-                </span>
+            <div className="space-y-3">
+              <h2 className="font-serif text-4xl font-extrabold leading-tight tracking-tight text-[#1c1917] sm:text-5xl lg:text-5xl xl:text-6xl">
+                Engineering software &amp; <br className="hidden xl:block" />
+                <span className="text-[#b91c1c]">intelligent systems.</span>
               </h2>
-              
+
               {/* Role Chips */}
-              <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
+              <div className="flex flex-wrap gap-2 pt-2">
                 {roles.map((role, idx) => (
-                  <span 
-                    key={idx} 
-                    className="px-4 py-2 bg-white text-zinc-700 text-xs sm:text-sm font-semibold rounded-full border border-zinc-200 shadow-sm transition-colors hover:border-[#e62429] hover:bg-red-50 cursor-pointer"
+                  <span
+                    key={idx}
+                    className="rounded-full border border-[#e7e1d5] bg-white px-4 py-2 font-mono text-xs font-semibold text-[#44403c] shadow-sm transition-all hover:border-[#b91c1c] hover:text-[#b91c1c]"
                   >
                     {role}
                   </span>
@@ -127,35 +99,30 @@ export default function About() {
               </div>
             </div>
 
-            {/* Typography for Readability on Mobile & Desktop */}
-            <div className="space-y-5 text-gray-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <div className="space-y-4 font-sans text-base leading-relaxed text-[#57534e] sm:text-lg">
               <p>
-                I am an <strong className="text-zinc-900 font-semibold">AI Engineer</strong> and <strong className="text-zinc-900 font-semibold">Professional Freelancer</strong> passionate about crafting systems that blend artificial intelligence with modern web technologies. My focus lies in building <span className="text-[#e62429] font-medium">scalable, interactive, and intelligent</span> solutions that redefine digital experiences.
+                I am a <strong className="font-semibold text-[#1c1917]">Software Development Engineer</strong> with hands-on experience across frontend, backend, microservices, and full-stack systems. Alongside production engineering at VassarDigital.ai, I conduct computer science research in applied AI, cybersecurity, and hardware Trojan detection.
               </p>
               <p>
-                Currently empowering independent clients and startups through <strong className="text-zinc-900 font-semibold">AI-driven automation</strong>, cloud innovation, and next-generation digital tools as a freelance specialist.
+                I focus on building production-ready web applications (Angular, React, Node.js, FastAPI) while exploring practical ways machine learning, computer vision, and GenAI can solve high-impact industry problems.
               </p>
             </div>
 
-            {/* Actions & Social Links */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-start lg:items-center gap-6 pt-4 z-20 relative">
+            {/* Actions */}
+            <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
               <a
-                href="https://docs.google.com/document/d/1w4D0hfszwdzpvnPcLBIDOA_qQcXDJmQAiBcckSn1Tt4/edit?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative inline-flex items-center gap-3 bg-[#e62429] text-white px-8 py-4 rounded-xl font-semibold shadow-lg shadow-red-500/30 hover:shadow-red-500/50 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden w-full sm:w-auto justify-center"
+                href="/resume"
+                className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-[#1c1917] px-8 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-[#b91c1c] hover:shadow-lg sm:w-auto"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  View Resume <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
-                </span>
-                <div className="absolute inset-0 h-full w-0 bg-white/20 group-hover:w-full transition-[width] duration-300 ease-out z-0"></div>
+                <span>View Full Resume</span>
+                <FaArrowRight className="transition-transform group-hover:translate-x-1" />
               </a>
 
-              <div className="flex items-center gap-4 sm:gap-5 w-full sm:w-auto justify-center">
+              <div className="flex items-center gap-3">
                 {[
-                  { icon: FaLinkedin, link: "https://www.linkedin.com/in/kailash-khadarabad-149660156/", label: "LinkedIn" },
+                  { icon: FaLinkedin, link: "https://www.linkedin.com/in/khadarabadkailash", label: "LinkedIn" },
                   { icon: FaGithub, link: "https://github.com/kailash105", label: "GitHub" },
-                  { icon: FaEnvelope, link: "mailto:kailashkbc2@gmail.com", label: "Email" }
+                  { icon: FaEnvelope, link: "mailto:kailashkbc2@gmail.com", label: "Email" },
                 ].map((social, index) => {
                   const Icon = social.icon;
                   return (
@@ -165,15 +132,14 @@ export default function About() {
                       aria-label={social.label}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 sm:w-14 sm:h-14 flex flex-shrink-0 items-center justify-center rounded-2xl bg-white text-zinc-600 border border-zinc-100 hover:bg-[#e62429] hover:text-white hover:border-[#e62429] transition-all duration-300 hover:scale-105 hover:-translate-y-1 shadow-sm hover:shadow-md"
+                      className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#e7e1d5] bg-white text-[#57534e] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"
                     >
-                      <Icon size={20} className="sm:w-6 sm:h-6" />
+                      <Icon size={20} />
                     </a>
-                  )
+                  );
                 })}
               </div>
             </div>
-
           </motion.div>
         </div>
       </div>

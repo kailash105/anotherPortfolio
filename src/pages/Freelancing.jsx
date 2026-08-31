@@ -4,129 +4,129 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ExternalLink, ShieldCheck, Zap, Layers } from "lucide-react";
 
 const freelanceProjects = [
-    {
-        id: 1,
-        title: "Gas Station Management",
-        type: "Enterprise Solution",
-        desc: "A comprehensive cloud platform for real-time inventory tracking, staff management, and automated financial reporting for gas station networks.",
-        icon: <ShieldCheck className="text-violet-600" size={36} />,
-        color: "bg-violet-50",
-        border: "border-violet-100",
-        link: "https://gas-station-app-v2.web.app/",
-        metrics: ["+50% Efficiency", "Cloud Scale", "Secure Integration"]
-    },
-    {
-        id: 2,
-        title: "TechProjectsHub",
-        type: "Web Application",
-        desc: "A modern collaborative platform designed for engineers to document workflows, share technical insights, and manage complex projects efficiently.",
-        icon: <Zap className="text-cyan-500" size={36} />,
-        color: "bg-cyan-50",
-        border: "border-cyan-100",
-        link: "https://www.techprojectshub.in",
-        metrics: ["Microservices", "Strategic UX", "CI/CD Pipeline"]
-    },
+  {
+    id: 1,
+    title: "Gas Station Management System",
+    type: "Enterprise Solution",
+    desc: "A comprehensive full-stack platform for real-time inventory tracking, staff management, and operational reporting for gas station networks.",
+    icon: <ShieldCheck className="text-[#b91c1c]" size={36} />,
+    color: "bg-[#fef2f2]",
+    border: "border-[#fee2e2]",
+    link: "https://gas-station-app-v2.web.app/",
+    metrics: ["+50% Operational Efficiency", "Cloud Scale Architecture", "Secure Role Integration"],
+  },
+  {
+    id: 2,
+    title: "TechProjectsHub",
+    type: "Web Application",
+    desc: "A modern collaborative platform designed for engineers to document workflows, share technical insights, and manage complex projects efficiently.",
+    icon: <Zap className="text-[#1e3a8a]" size={36} />,
+    color: "bg-[#eff6ff]",
+    border: "border-[#dbeafe]",
+    link: "https://www.techprojectshub.in",
+    metrics: ["Microservices Architecture", "Strategic UX Design", "Automated CI/CD Pipeline"],
+  },
 ];
 
 export default function Freelancing() {
-    return (
-        <div className="min-h-screen bg-white text-gray-900 overflow-hidden flex flex-col pt-32 pb-48 px-6 md:px-12 relative font-sans">
-            {/* Background Mesh Blobs */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute top-[20%] right-[-10%] w-[45rem] h-[45rem] bg-violet-100/50 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[20%] left-[-10%] w-[40rem] h-[40rem] bg-rose-100/40 rounded-full blur-[120px]" />
-            </div>
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-[#fbf9f5] px-6 pb-32 pt-32 font-sans text-[#1c1917] md:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Link
+          to="/projects"
+          className="mb-14 inline-flex items-center gap-2 rounded-full border border-[#d6ccbd] bg-white px-5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#1c1917] shadow-sm transition-all hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"
+        >
+          <ArrowLeft size={16} /> Back to Projects
+        </Link>
 
-            <div className="max-w-6xl mx-auto relative z-10 w-full">
-                <Link
-                    to="/projects"
-                    className="inline-flex items-center gap-2 font-bold text-xs px-6 py-2.5 bg-gray-50 border border-gray-100 rounded-full hover:bg-white hover:shadow-lg transition-all mb-20 uppercase tracking-widest text-violet-600"
-                >
-                    <ArrowLeft size={16} /> Back to Projects
-                </Link>
+        <header className="mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <h1 className="font-serif text-5xl font-extrabold leading-[0.95] tracking-tight text-[#1c1917] md:text-8xl">
+              Freelance <br />
+              <span className="text-[#b91c1c]">Engagements.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-xl font-medium leading-relaxed text-[#57534e]">
+              Delivering high-impact full-stack software solutions through technical excellence, clean code, and practical architecture.
+            </p>
+          </motion.div>
+        </header>
 
-                <header className="mb-40">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
+        <div className="grid grid-cols-1 gap-10">
+          {freelanceProjects.map((project) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="flex flex-col items-center gap-8 rounded-[2.5rem] border border-[#e7e1d5] bg-white p-8 shadow-soft-card transition-all duration-500 hover:shadow-hover-card md:flex-row md:gap-12 md:p-12"
+            >
+              <div className={`shrink-0 rounded-[2rem] border p-7 ${project.color} ${project.border}`}>
+                {project.icon}
+              </div>
+
+              <div className="grow">
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="rounded-full border border-[#e2d8c7] bg-[#f8f4ec] px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#b91c1c]">
+                    {project.type}
+                  </span>
+                </div>
+                <h3 className="font-serif text-3xl font-extrabold text-[#1c1917] md:text-4xl">
+                  {project.title}
+                </h3>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#57534e]">
+                  {project.desc}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                  {project.metrics.map((metric, mIndex) => (
+                    <span
+                      key={mIndex}
+                      className="flex items-center gap-2 font-mono text-xs font-semibold text-[#78716c]"
                     >
-                        <h1 className="text-6xl md:text-9xl font-extrabold mb-10 tracking-tighter leading-[0.85]">
-                            Freelance <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-cyan-500 to-rose-500">Engagements.</span>
-                        </h1>
-                        <p className="text-xl md:text-2xl font-medium text-gray-500 leading-relaxed max-w-2xl">
-                            Engineering high-impact solutions through technical excellence and strategic architecture.
-                        </p>
-                    </motion.div>
-                </header>
-
-                <div className="grid grid-cols-1 gap-14">
-                    {freelanceProjects.map((project, index) => (
-                        <motion.div
-                            key={project.id}
-                            initial={{ opacity: 0, scale: 0.98 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8 }}
-                            className="bg-white/70 backdrop-blur-3xl p-10 md:p-14 border border-gray-50 rounded-[3rem] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.06)] hover:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] transition-all duration-500 flex flex-col md:flex-row gap-12 items-center"
-                        >
-                            <div className={`flex-shrink-0 p-8 ${project.color} ${project.border} border rounded-[2.5rem] shadow-inner`}>
-                                {project.icon}
-                            </div>
-
-                            <div className="flex-grow">
-                                <div className="flex items-center gap-3 mb-6">
-                                    <span className="text-[10px] font-bold tracking-[0.3em] text-violet-500 bg-violet-50 px-4 py-1.5 rounded-full uppercase border border-violet-100">
-                                        {project.type}
-                                    </span>
-                                </div>
-                                <h3 className="text-3xl md:text-4xl font-extrabold mb-6 tracking-tight">
-                                    {project.title}
-                                </h3>
-                                <p className="text-lg font-medium text-gray-400 mb-10 max-w-2xl leading-relaxed">
-                                    {project.desc}
-                                </p>
-
-                                <div className="flex flex-wrap gap-x-10 gap-y-4 mb-14">
-                                    {project.metrics.map((metric, mIndex) => (
-                                        <span key={mIndex} className="text-xs font-bold text-gray-400 flex items-center gap-2 uppercase tracking-widest">
-                                            <Layers size={14} className="text-violet-300" /> {metric}
-                                        </span>
-                                    ))}
-                                </div>
-
-                                <a
-                                    href={project.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-3 px-10 py-4 bg-gray-900 text-white font-bold text-xs tracking-widest hover:bg-violet-600 transition-all rounded-full uppercase shadow-xl"
-                                >
-                                    View Case Study <ExternalLink size={18} />
-                                </a>
-                            </div>
-                        </motion.div>
-                    ))}
+                      <Layers size={14} className="text-[#b91c1c]" /> {metric}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Professional CTA */}
-                <div className="mt-48 text-center bg-gray-900 py-24 rounded-[4rem] text-white shadow-2xl relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 w-80 h-80 bg-violet-600/20 rounded-full blur-[100px] group-hover:scale-125 transition-transform duration-1000" />
-
-                    <div className="relative z-10">
-                        <p className="font-bold text-violet-400 uppercase tracking-[0.5em] text-xs mb-8">Professional Partnership</p>
-                        <h2 className="text-5xl md:text-7xl font-extrabold mb-14 tracking-tighter leading-none italic">
-                            Let's Build <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 to-cyan-300 underline underline-offset-[12px] decoration-rose-500/50">Excellence.</span>
-                        </h2>
-                        <Link
-                            to="/contact"
-                            className="px-16 py-5 bg-white text-gray-900 hover:bg-violet-400 hover:text-white transition-all font-bold text-sm tracking-widest rounded-full inline-block uppercase shadow-[0_10px_40px_-10px_rgba(255,255,255,0.3)]"
-                        >
-                            Get In Touch
-                        </Link>
-                    </div>
+                <div className="mt-8">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-[#1c1917] px-8 py-3.5 font-sans text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all hover:bg-[#b91c1c] hover:shadow-lg"
+                  >
+                    View Live Deployment <ExternalLink size={16} />
+                  </a>
                 </div>
-            </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
-    );
+
+        {/* CTA BANNER */}
+        <div className="mt-32 overflow-hidden rounded-[3rem] border border-[#292524] bg-[#1c1917] p-12 text-center text-white shadow-2xl md:p-20">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.4em] text-[#fca5a5]">
+            Engineering Partnership
+          </p>
+          <h2 className="mt-4 font-serif text-4xl font-extrabold tracking-tight text-white md:text-6xl">
+            Let&apos;s build software <br />
+            <span className="text-[#fca5a5] italic">that drives real value.</span>
+          </h2>
+          <div className="mt-10">
+            <Link
+              to="/#contact"
+              className="inline-block rounded-full bg-white px-12 py-4 font-sans text-xs font-bold uppercase tracking-wider text-[#1c1917] shadow-lg transition-all hover:bg-[#b91c1c] hover:text-white"
+            >
+              Get In Touch
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -1,157 +1,166 @@
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { projects } from "../data/projects";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Github, Sparkles } from "lucide-react";
+import { additionalEngineeringWork, featuredProjects } from "../data/portfolio";
+import ProjectMedia from "./ProjectMedia";
+
+function FeaturedCard({ project, index }) {
+  return (
+    <article
+      className={`group relative flex flex-col justify-end overflow-hidden rounded-[2.25rem] border border-[#e7e1d5] bg-white shadow-soft-card transition-all duration-500 hover:-translate-y-1 hover:border-[#b91c1c]/40 hover:shadow-hover-card ${
+        index === 0 || index === 3 ? "lg:col-span-7 min-h-[440px]" : "lg:col-span-5 min-h-[440px]"
+      }`}
+    >
+      <ProjectMedia
+        project={project}
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      {/* Dark overlay for contrast on text */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1c1917] via-[#1c1917]/75 to-transparent" />
+
+      <div className="relative z-10 flex h-full flex-col justify-end p-8 text-white sm:p-10">
+        <div className="mb-3 flex items-center gap-3">
+          <span className="rounded-full border border-white/20 bg-black/40 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-md">
+            PROJECT {project.number}
+          </span>
+          <span className="font-mono text-xs font-semibold text-[#fca5a5]">
+            {project.category}
+          </span>
+        </div>
+
+        <h3 className="font-serif text-3xl font-extrabold leading-snug text-white sm:text-4xl">
+          {project.title}
+        </h3>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#e7e5e4] sm:text-base">
+          {project.desc}
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          {project.techStack.slice(0, 5).map((technology) => (
+            <span
+              key={technology}
+              className="rounded-full border border-white/20 bg-black/40 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md"
+            >
+              {technology}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-white/15 pt-5">
+          <Link
+            to={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-2 font-sans text-sm font-bold uppercase tracking-wider text-white transition-colors hover:text-[#fca5a5]"
+          >
+            View Project Details <ArrowUpRight size={17} />
+          </Link>
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-[#d6d3d1] transition-colors hover:text-white"
+            >
+              <Github size={16} /> GitHub Code
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function FeaturedProjects() {
-  const bgVideoRef = useRef(null);
-
-  useEffect(() => {
-    if (bgVideoRef.current) {
-      bgVideoRef.current.play().catch(() => { });
-    }
-  }, []);
-
-  // Explicitly select projects for the Bento Grid
-  // 1. Wide Top: AI Workflow Builder
-  // 2. Wide Bottom: LLM Prompt Optimizer (TOON)
-  // 3. Tall Right: Task Manager or Agro Aura
-  const workflowProject = projects.find(p => p.slug === "ai-workflow-builder");
-  const toonProject = projects.find(p => p.slug === "toon-generator"); // Based on slug in projects.js
-  const agroProject = projects.find(p => p.slug === "agro-aura");
-
   return (
-    <section id="projects" className="relative py-24 overflow-hidden">
-      {/* Background Video */}
-      <video
-        ref={bgVideoRef}
-        src="/videos/PaperCrush.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        style={{ filter: "brightness(0.6) contrast(1.1)" }}
-      />
-      <div className="absolute inset-0 bg-black/40 z-0" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-        {/* Header */}
-        <div className="flex items-end justify-between mb-12">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-              Selected Work
+    <section id="projects" className="relative bg-[#fbf9f5] py-24 font-sans text-[#1c1917] sm:py-32">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-12 flex flex-col gap-6 sm:mb-16 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-px w-10 bg-[#b91c1c]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#b91c1c]">
+                Featured Engineering Work
+              </span>
+            </div>
+            <h2 className="font-serif text-4xl font-extrabold tracking-tight text-[#1c1917] sm:text-5xl md:text-6xl">
+              Systems built with technical depth.
             </h2>
-            <p className="text-gray-300 mt-2 text-lg">
-              A showcase of my latest technical explorations.
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#57534e] sm:text-lg">
+              Visual AI pipeline editors, predictive maintenance telemetry platforms, full-stack business solutions, and deep learning disease classification.
             </p>
           </div>
           <Link
             to="/projects"
-            className="hidden md:flex items-center gap-2 text-white font-medium hover:text-[#ff6b6b] transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#d6ccbd] bg-white px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-[#1c1917] shadow-sm transition-all hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"
           >
-            View all projects <ArrowUpRight size={18} />
+            Explore All Projects <ArrowUpRight size={16} />
           </Link>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-auto lg:h-[800px]">
-
-          {/* Left Column (Wide Cards) */}
-          <div className="lg:col-span-2 flex flex-col gap-6 h-full">
-
-            {/* Card 1: AI Workflow Builder (Top Left) */}
-            {workflowProject && (
-              <Link to={`/projects/${workflowProject.slug}`} className="group relative flex-1 overflow-hidden rounded-3xl bg-white shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="absolute inset-0 bg-gray-100 group-hover:scale-105 transition-transform duration-500">
-                  <img src={workflowProject.img} alt={workflowProject.title} className="w-full h-full object-cover" />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-0 left-0 p-8 text-white">
-                  <h3 className="text-3xl font-bold mb-2">{workflowProject.title}</h3>
-                  <p className="text-gray-200 line-clamp-2 max-w-md">{workflowProject.summary}</p>
-                </div>
-              </Link>
-            )}
-
-            {/* Card 2: TOON Generator (Bottom Left) */}
-            {toonProject && (
-              <Link to={`/projects/${toonProject.slug}`} className="group relative flex-1 overflow-hidden rounded-3xl bg-[#e6f7ff] shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="absolute inset-0 group-hover:scale-105 transition-transform duration-500">
-                  {toonProject.video ? (
-                    <video src={toonProject.video} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center p-10">
-                      <img src={toonProject.img} alt={toonProject.title} className="max-h-full object-contain" />
-                    </div>
-                  )}
-                </div>
-                {/* Overlay gradient for readability if video is present */}
-                {toonProject.video && <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />}
-
-                <div className="absolute bottom-0 left-0 p-8 w-full bg-white/90 backdrop-blur-md border-t border-gray-100">
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <h3 className="text-2xl font-bold text-gray-900">{toonProject.title}</h3>
-                      <p className="text-gray-600 line-clamp-1">{toonProject.desc}</p>
-                    </div>
-                    <div className="bg-black text-white p-3 rounded-full">
-                      <ArrowUpRight size={20} />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            )}
-          </div>
-
-          {/* Right Column (Tall Card) */}
-          <div className="lg:col-span-1 h-full">
-            {/* Card 3: Agro Aura (Tall Right) */}
-            {agroProject && (
-              <Link to={`/projects/${agroProject.slug}`} className="group relative block h-full overflow-hidden rounded-3xl bg-gray-900 shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="absolute inset-0 opacity-80 group-hover:opacity-60 transition-opacity duration-300">
-                  {agroProject.video ? (
-                    <video src={agroProject.video} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-                  ) : (
-                    <img src={agroProject.img} alt={agroProject.title} className="w-full h-full object-cover" />
-                  )}
-                </div>
-
-                {/* Content Overlay */}
-                <div className="absolute inset-0 flex flex-col justify-between p-8 text-white">
-                  <div className="self-end bg-white/20 backdrop-blur-md px-4 py-1 rounded-full text-sm font-medium border border-white/10">
-                    {agroProject.duration}
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-bold mb-3">{agroProject.title}</h3>
-                    <p className="text-gray-300 line-clamp-3 leading-relaxed">
-                      {agroProject.desc}
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {agroProject.techStack.slice(0, 3).map((tech, i) => (
-                        <span key={i} className="text-xs font-mono bg-black/30 border border-white/20 px-2 py-1 rounded-md">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            )}
-          </div>
-
+        <div className="grid gap-8 lg:grid-cols-12">
+          {featuredProjects.map((project, index) => (
+            <FeaturedCard key={project.id} project={project} index={index} />
+          ))}
         </div>
 
-        {/* Mobile View All Link */}
-        <div className="mt-8 md:hidden text-center">
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-2 text-gray-900 font-medium hover:text-[#ff6b6b] transition-colors"
-          >
-            View all projects <ArrowUpRight size={18} />
-          </Link>
+        <div className="mt-20 border-t border-[#e7e1d5] pt-14 sm:mt-24">
+          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#b91c1c]">
+                Additional Systems &amp; Workflows
+              </p>
+              <h3 className="mt-2 font-serif text-3xl font-bold text-[#1c1917]">
+                Targeted full-stack &amp; automation projects.
+              </h3>
+            </div>
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#57534e] hover:text-[#b91c1c]"
+            >
+              Browse Complete Archive <ArrowUpRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {additionalEngineeringWork.map((project) => (
+              <Link
+                key={project.id}
+                to={`/projects/${project.slug}`}
+                className="group rounded-[1.75rem] border border-[#e7e1d5] bg-white p-7 shadow-soft-card transition-all hover:-translate-y-1 hover:border-[#b91c1c]/40 hover:shadow-hover-card"
+              >
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b91c1c]">
+                    PROJECT {project.number}
+                  </span>
+                  <ArrowUpRight
+                    size={18}
+                    className="text-[#78716c] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#b91c1c]"
+                  />
+                </div>
+                <h4 className="font-serif text-xl font-bold text-[#1c1917]">{project.title}</h4>
+                <p className="mt-3 text-sm leading-relaxed text-[#57534e]">{project.desc}</p>
+                <div className="mt-6 flex flex-wrap gap-2 pt-2 border-t border-[#f0e8db]">
+                  {project.techStack.map((technology) => (
+                    <span key={technology} className="font-mono text-[11px] font-semibold text-[#78716c]">
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
 
+        {/* RECRUITER KEY HIGHLIGHTS BAR */}
+        <div className="mt-16 grid overflow-hidden rounded-[2rem] border border-[#e7e1d5] bg-white shadow-soft-card sm:grid-cols-4">
+          {featuredProjects[3].keyPoints.slice(0, 4).map((point) => (
+            <div
+              key={point}
+              className="flex items-center gap-3 border-b border-[#f0e8db] px-6 py-5 text-sm font-semibold text-[#44403c] last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
+            >
+              <CheckCircle2 size={18} className="shrink-0 text-[#b91c1c]" /> {point}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

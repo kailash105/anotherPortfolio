@@ -1,115 +1,90 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { projects } from "../data/projects";
 import { ArrowUpRight, Sparkles } from "lucide-react";
+import { projects } from "../data/projects";
+import ProjectMedia from "../components/ProjectMedia";
 
 export default function Projects() {
   return (
-    <section className="min-h-screen bg-white text-gray-900 py-32 px-6 md:px-12 relative overflow-hidden font-sans">
-      {/* Mesh Gradients */}
-      <div className="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[50rem] h-[50rem] bg-cyan-100/50 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[45rem] h-[45rem] bg-violet-100/50 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <header className="mb-32">
+    <main className="relative min-h-screen overflow-hidden bg-[#fbf9f5] px-6 py-32 font-sans text-[#1c1917] md:px-12">
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <header className="mb-16 max-w-4xl md:mb-24">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
           >
-            <div className="flex items-center gap-2 mb-6">
-              <Sparkles className="text-rose-500" size={24} />
-              <span className="text-sm font-bold tracking-[0.3em] text-gray-400 uppercase">Portfolio</span>
+            <div className="mb-4 flex items-center gap-2">
+              <Sparkles className="text-[#b91c1c]" size={20} />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#b91c1c]">
+                Project Archive
+              </span>
             </div>
-            <h1 className="text-6xl md:text-9xl font-extrabold mb-10 tracking-tighter leading-[0.85]">
-              Project <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-cyan-500 to-rose-500">Showcase.</span>
+            <h1 className="font-serif text-5xl font-extrabold leading-[1.05] tracking-tight text-[#1c1917] md:text-7xl">
+              Engineering <span className="text-[#b91c1c]">showcase.</span>
             </h1>
-            <p className="text-xl md:text-2xl font-medium text-gray-500 leading-tight max-w-2xl">
-              High-impact solutions engineered with cutting-edge technology and precision.
+            <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-[#57534e]">
+              Selected enterprise software systems, visual AI pipeline tools, predictive telemetry platforms, and deep learning projects.
             </p>
           </motion.div>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16">
-          {projects.map((proj, index) => (
-            <motion.div
-              key={proj.id}
-              initial={{ opacity: 0, y: 30 }}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
+          {projects.map((project, index) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group"
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              className="group flex h-full flex-col overflow-hidden rounded-[2.25rem] border border-[#e7e1d5] bg-white shadow-soft-card transition-all duration-500 hover:-translate-y-1 hover:border-[#b91c1c]/40 hover:shadow-hover-card"
             >
-              <div className="bg-white/40 backdrop-blur-3xl rounded-[2.5rem] border border-gray-100 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500 hover:shadow-[0_40px_100px_-15px_rgba(139,92,246,0.15)] hover:border-violet-100 h-full flex flex-col">
-                {/* Visual Preview */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-gray-50">
-                  {proj.video ? (
-                    <video
-                      src={proj.video}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                    />
-                  ) : (
-                    <img
-                      src={proj.img}
-                      alt={proj.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-violet-600/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-
-                {/* Info */}
-                <div className="p-10 md:p-14 flex flex-col grow">
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="w-10 h-[1px] bg-gray-200" />
-                    <span className="text-[10px] font-bold tracking-[0.3em] text-gray-400 uppercase">
-                      PROJECT {index + 1}
-                    </span>
-                  </div>
-                  <h3 className="text-3xl md:text-4xl font-extrabold mb-6 tracking-tight group-hover:text-violet-600 transition-colors">
-                    {proj.title}
-                  </h3>
-                  <p className="text-lg font-medium text-gray-500 leading-relaxed mb-10 line-clamp-3">
-                    {proj.desc}
-                  </p>
-
-                  <Link
-                    to={`/projects/${proj.slug}`}
-                    className="mt-auto inline-flex items-center gap-3 text-sm font-bold tracking-widest text-violet-600 uppercase hover:text-black transition-colors"
-                  >
-                    View Details <ArrowUpRight size={20} />
-                  </Link>
-                </div>
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#f5f0e6]">
+                <ProjectMedia
+                  project={project}
+                  className="transition-transform duration-700 group-hover:scale-105"
+                />
               </div>
-            </motion.div>
+              <div className="flex grow flex-col p-8 md:p-10">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#b91c1c]">
+                    PROJECT {project.number}
+                  </span>
+                  <span className="rounded-full border border-[#e2d8c7] bg-[#f8f4ec] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#57534e]">
+                    {project.category}
+                  </span>
+                </div>
+
+                <h2 className="font-serif text-3xl font-bold tracking-tight text-[#1c1917] transition-colors group-hover:text-[#b91c1c]">
+                  {project.title}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-[#57534e]">
+                  {project.desc}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {project.techStack.slice(0, 5).map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-full border border-[#e7e1d5] bg-[#f8f4ec] px-3 py-1 font-mono text-[11px] font-semibold text-[#44403c]"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#1c1917] transition-colors hover:text-[#b91c1c]"
+                >
+                  View System Details <ArrowUpRight size={17} />
+                </Link>
+              </div>
+            </motion.article>
           ))}
         </div>
-
-        {/* Professional Navigation to Freelancing */}
-        <div className="mt-48 text-center bg-gray-50/50 backdrop-blur-sm rounded-[3rem] py-24 border border-gray-100">
-          <Link
-            to="/freelancing"
-            className="inline-flex flex-col items-center group"
-          >
-            <span className="text-xs font-bold tracking-[0.4em] text-violet-400 mb-6 group-hover:text-rose-500 transition-colors uppercase">
-              Professional Experience
-            </span>
-            <span className="text-4xl md:text-7xl font-extrabold tracking-tighter leading-none group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-600 group-hover:to-cyan-500 transition-all duration-300">
-              Freelance Works
-            </span>
-            <div className="mt-8 p-4 rounded-full border border-gray-200 group-hover:border-violet-300 group-hover:bg-white transition-all">
-              <ArrowUpRight size={32} className="text-gray-300 group-hover:text-violet-600" />
-            </div>
-          </Link>
-        </div>
       </div>
-    </section>
+    </main>
   );
 }

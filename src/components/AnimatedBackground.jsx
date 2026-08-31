@@ -3,12 +3,10 @@ import React from "react";
 export default function AnimatedBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      {/* Slightly darker gray background with large, slow-falling black dots */}
-      <div className="absolute inset-0 bg-[#e0e0e0] bg-[radial-gradient(circle,_#000000_3px,_transparent_3px)] [background-size:60px_60px] animate-bgFallSlower"></div>
-
-      {/* Floating accent blobs */}
-      <div className="absolute top-[15%] left-[10%] w-24 h-24 bg-accent/20 rounded-full blur-3xl animate-float-slow"></div>
-      <div className="absolute bottom-[10%] right-[15%] w-28 h-28 bg-accent/20 rounded-full blur-3xl animate-float-fast"></div>
+      {/* Warm beige ambient glows */}
+      <div className="absolute -top-[10%] -left-[10%] h-[35rem] w-[35rem] rounded-full bg-[#f3ede2]/80 blur-[100px]" />
+      <div className="absolute top-[20%] right-[-5%] h-[30rem] w-[30rem] rounded-full bg-[#fee2e2]/50 blur-[120px]" />
+      <div className="absolute bottom-[-10%] left-[20%] h-[32rem] w-[32rem] rounded-full bg-[#fef3c7]/60 blur-[100px]" />
     </div>
   );
 }

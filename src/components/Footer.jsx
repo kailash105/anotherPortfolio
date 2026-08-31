@@ -1,40 +1,41 @@
 import React from "react";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 
 export default function Footer() {
-  return (<footer className="bg-gray-900 text-gray-400 py-6"> <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center"> <p className="text-sm mb-4 md:mb-0">
-    © {new Date().getFullYear()} Kailash — All Rights Reserved. </p>
-
-
-    <div className="flex space-x-6">
-      <a
-        href="https://github.com/yourusername"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-blue-400 transition-colors"
-      >
-        <FaGithub size={20} />
-      </a>
-      <a
-        href="https://linkedin.com/in/yourusername"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-blue-400 transition-colors"
-      >
-        <FaLinkedin size={20} />
-      </a>
-      <a
-        href="https://instagram.com/yourusername"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-blue-400 transition-colors"
-      >
-        <FaInstagram size={20} />
-      </a>
-    </div>
-  </div>
-  </footer>
-
-
+  return (
+    <footer className="border-t border-[#292524] bg-[#1c1917] py-10 font-sans text-[#a8a29e]">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
+        <p className="font-mono text-xs font-semibold">
+          © {new Date().getFullYear()} Kailash Khadarabad — Software Development Engineer
+        </p>
+        <div className="flex items-center space-x-5">
+          <a
+            href="mailto:kailashkbc2@gmail.com"
+            aria-label="Email"
+            className="transition-colors hover:text-[#fca5a5]"
+          >
+            <FaEnvelope size={18} />
+          </a>
+          <a
+            href="https://github.com/kailash105"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="transition-colors hover:text-[#fca5a5]"
+          >
+            <FaGithub size={18} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/khadarabadkailash"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="transition-colors hover:text-[#fca5a5]"
+          >
+            <FaLinkedin size={18} />
+          </a>
+        </div>
+      </div>
+    </footer>
   );
 }

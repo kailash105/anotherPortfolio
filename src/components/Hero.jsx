@@ -1,168 +1,169 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaEnvelope,
-  FaArrowRight,
-} from "react-icons/fa6";
+import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FileText, Sparkles } from "lucide-react";
 import profileImg from "../assets/kailash.jpg";
 import AnimatedBackground from "./AnimatedBackground";
 
+const credibility = [
+  "SDE I @ VassarDigital.ai",
+  "2 Research Publications (IEEE)",
+  "AI/ML & GenAI",
+  "Full-Stack Engineering",
+];
+
 export default function Hero() {
   return (
-    <section id="home" className="relative flex items-center justify-center min-h-[100svh] w-full overflow-hidden bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-gray-100 font-sans pt-24 lg:pt-0 selection:bg-cyan-500 selection:text-white">
-      {/* Animated Background */}
+    <section
+      id="home"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#fbf9f5] px-4 pt-28 pb-16 font-sans text-[#1c1917] lg:py-32"
+    >
       <AnimatedBackground />
 
-      {/* --- CONTENT ALIGNMENT --- */}
-      <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 lg:py-0">
-        <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="backdrop-blur-[30px] bg-white/[0.08] border border-cyan-500/20 rounded-[2.5rem] p-6 sm:p-10 lg:p-16 shadow-[0_0_50px_rgba(34,211,238,0.15)] relative"
+      <div className="container relative z-10 mx-auto max-w-7xl px-2 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="relative rounded-[2.5rem] border border-[#e7e1d5] bg-white p-7 shadow-[0_20px_50px_-15px_rgba(28,25,23,0.07)] sm:p-12 lg:p-16"
         >
-          {/* Subtle inner dotted overlay */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(255,255,255,0.08)_1.5px,_transparent_1.5px)] bg-[length:24px_24px] opacity-30 rounded-[2.5rem] pointer-events-none"></div>
+          {/* Decorative Subtle Background Pattern */}
+          <div className="pointer-events-none absolute inset-0 rounded-[2.5rem] bg-[radial-gradient(#e5dec9_1px,transparent_1px)] [background-size:24px_24px] opacity-35" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
-          
-          {/* LEFT: TEXT CONTENT */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 order-2 lg:order-1 mt-6 lg:mt-0"
-          >
-            {/* Pill/badge */}
-            <div className="inline-flex items-center gap-3 self-center sm:self-start px-4 py-2 bg-white/5 border border-white/10 rounded-full shadow-sm relative overflow-hidden backdrop-blur-md">
-               <span className="relative flex h-2.5 w-2.5">
-                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
-               </span>
-               <span className="text-[11px] sm:text-xs font-bold text-cyan-400 uppercase tracking-widest relative z-10">Available for Work</span>
-            </div>
-
-            <div className="space-y-4 text-center sm:text-left text-white">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black tracking-tight leading-[1.1] pb-1">
-                Hi, I'm <br className="hidden lg:block"/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-                  Kailash Khadarabad
-                </span> <span className="inline-block animate-[wave_2s_ease-in-out_infinite] origin-[70%_70%]">👋</span>
-              </h1>
-              
-              <p className="text-lg sm:text-xl xl:text-2xl font-bold text-black mt-2">
-                Professional Freelancer &nbsp;|&nbsp; Full Stack & AI Developer
-              </p>
-            </div>
-
-            <p className="text-base sm:text-lg lg:text-xl text-black leading-relaxed max-w-2xl font-medium text-center sm:text-left">
-              I design and develop <span className="text-cyan-600 font-bold">AI-driven web applications</span>, automation systems, and cloud-native platforms that connect intelligence with usability. Passionate about merging design, data, and deep learning to build scalable, human-centered digital experiences.
-            </p>
-
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4 sm:gap-5 pt-4">
-              <a
-                href="#projects"
-                className="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-8 py-4 rounded-xl font-bold shadow-[0_5px_20px_rgba(34,211,238,0.4)] hover:shadow-[0_5px_25px_rgba(34,211,238,0.6)] hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                    View My Work <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+          <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+            {/* LEFT COLUMN - EXECUTIVE TEXT & CALL TO ACTIONS */}
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="order-2 flex flex-col justify-center space-y-6 lg:order-1 lg:col-span-7 sm:space-y-7"
+            >
+              {/* STATUS BADGE */}
+              <div className="inline-flex self-start overflow-hidden rounded-full border border-[#e2d8c7] bg-[#f8f4ec] px-4 py-2 shadow-sm">
+                <span className="mr-3 relative flex h-2.5 w-2.5 items-center justify-center self-center">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600" />
                 </span>
-              </a>
-              
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-cyan-400 bg-transparent text-cyan-400 font-bold hover:bg-cyan-400 hover:text-gray-900 hover:-translate-y-0.5 shadow-sm transition-all duration-300 w-full sm:w-auto"
-              >
-                Get In Touch
-              </Link>
-            </div>
-
-            {/* Social Icons */}
-            <div className="flex items-center justify-center sm:justify-start gap-4 pt-4 sm:pt-2">
-              {[
-                { icon: FaEnvelope, link: "mailto:kailashkbc2@gmail.com", label: "Email" },
-                { icon: FaGithub, link: "https://github.com/kailash105", label: "GitHub" },
-                { icon: FaLinkedin, link: "https://www.linkedin.com/in/kailash-khadarabad-149660156/", label: "LinkedIn" }
-              ].map((social, index) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={index}
-                    href={social.link}
-                    aria-label={social.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/5 text-gray-300 border border-white/10 hover:bg-cyan-400 hover:text-gray-900 hover:border-cyan-400 transition-all duration-300 hover:scale-105 hover:-translate-y-1 shadow-sm hover:shadow-md backdrop-blur-sm"
-                  >
-                    <Icon size={20} />
-                  </a>
-                )
-              })}
-            </div>
-          </motion.div>
-
-          {/* RIGHT: IMAGE CARD */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center lg:justify-end relative order-1 lg:order-2"
-          >
-            <div className="relative w-full max-w-[280px] sm:max-w-[340px] xl:max-w-[420px]">
-              {/* Backglow border-like effect */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-600 to-cyan-400 rounded-3xl blur-[40px] opacity-20 transform rotate-3" />
-              
-              {/* Image Frame */}
-              <div className="relative rounded-[2rem] p-3 backdrop-blur-md bg-white/5 border border-white/10 shadow-[0_0_40px_rgba(34,211,238,0.15)] z-10 w-full group">
-                <div className="overflow-hidden rounded-[1.5rem] relative">
-                    <img
-                    src={profileImg}
-                    alt="Kailash Khadarabad"
-                    className="w-full h-auto aspect-[4/5] object-cover rounded-[1.5rem] group-hover:scale-105 transition-all duration-700 cursor-pointer border border-cyan-500/30"
-                    loading="lazy"
-                    />
-                </div>
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#b91c1c]">
+                  Software Development Engineer I
+                </span>
               </div>
 
-              {/* Floating Element */}
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-                className="absolute -bottom-4 -left-4 sm:-left-8 bg-gray-900/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/10 z-20 flex items-center gap-3 pointer-events-none"
-              >
-                <div className="w-10 h-10 bg-gradient-to-tr from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center shadow-inner">
-                  <span className="text-white text-xl font-bold translate-y-0.5">⚡</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[13px] sm:text-sm font-extrabold text-white leading-tight">Full Stack & AI</span>
-                  <span className="text-[10px] sm:text-xs text-gray-400 font-bold uppercase tracking-wider">Developer</span>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
+              {/* HEADLINE */}
+              <div className="space-y-3">
+                <h1 className="font-serif text-4xl font-extrabold leading-[1.12] tracking-tight text-[#1c1917] sm:text-5xl md:text-6xl xl:text-7xl">
+                  Hi, I&apos;m <br className="hidden sm:block" />
+                  <span className="text-[#b91c1c]">Kailash Khadarabad</span>{" "}
+                  <span className="inline-block origin-[70%_70%] animate-[wave_2s_ease-in-out_infinite]">
+                    👋
+                  </span>
+                </h1>
+                <p className="font-serif text-xl font-semibold text-[#57534e] sm:text-2xl xl:text-3xl">
+                  Engineering production software &amp; intelligent systems.
+                </p>
+              </div>
 
+              {/* BIO SUMMARY */}
+              <p className="max-w-2xl text-base leading-relaxed text-[#57534e] sm:text-lg">
+                Full-Stack &amp; AI Engineer with production engineering experience at VassarDigital.ai. Specialized in building enterprise Angular/React web applications, RESTful microservices, and applied AI/ML systems.
+              </p>
+
+              {/* HIGHLIGHT CHIPS */}
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {credibility.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e1d5] bg-[#f8f4ec] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#44403c]"
+                  >
+                    <Sparkles size={12} className="text-[#b91c1c]" />
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              {/* ACTION BUTTONS */}
+              <div className="flex flex-col gap-3.5 pt-3 sm:flex-row sm:items-center sm:gap-4">
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-[#1c1917] px-8 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-[#b91c1c] hover:shadow-lg sm:w-auto"
+                >
+                  Explore Work{" "}
+                  <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+                </a>
+                <a
+                  href="/resume"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#d6ccbd] bg-[#fbf9f5] px-8 py-4 font-sans text-sm font-bold uppercase tracking-wider text-[#1c1917] shadow-sm transition-all duration-300 hover:border-[#b91c1c] hover:bg-white hover:text-[#b91c1c] sm:w-auto"
+                >
+                  <FileText size={17} /> View Resume
+                </a>
+              </div>
+
+              {/* SOCIAL LINKS */}
+              <div className="flex items-center gap-3 pt-2">
+                {[
+                  { icon: FaEnvelope, link: "mailto:kailashkbc2@gmail.com", label: "Email" },
+                  { icon: FaGithub, link: "https://github.com/kailash105", label: "GitHub" },
+                  { icon: FaLinkedin, link: "https://www.linkedin.com/in/khadarabadkailash", label: "LinkedIn" },
+                ].map(({ icon: Icon, link, label }) => (
+                  <a
+                    key={label}
+                    href={link}
+                    aria-label={label}
+                    target={label === "Email" ? undefined : "_blank"}
+                    rel={label === "Email" ? undefined : "noopener noreferrer"}
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e2d8c7] bg-[#fbf9f5] text-[#57534e] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"
+                  >
+                    <Icon size={18} />
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* RIGHT COLUMN - PROFESSIONAL PORTRAIT & FLOATING BADGE */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+              className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
+            >
+              <div className="relative w-full max-w-[290px] sm:max-w-[340px] xl:max-w-[390px]">
+                {/* Decorative border backdrop */}
+                <div className="absolute -inset-2 rotate-2 rounded-[2.25rem] bg-[#f0e7d8] border border-[#e0d5c1] shadow-sm" />
+
+                <div className="group relative z-10 overflow-hidden rounded-[2rem] border border-[#e7e1d5] bg-white p-3 shadow-xl">
+                  <div className="relative overflow-hidden rounded-[1.5rem]">
+                    <img
+                      src={profileImg}
+                      alt="Kailash Khadarabad, Software Development Engineer"
+                      className="aspect-[4/5] w-full rounded-[1.5rem] object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+
+                {/* FLOATING RECRUITER BADGE */}
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5, duration: 0.5 }}
+                  className="absolute -bottom-4 -left-4 z-20 flex items-center gap-3 rounded-2xl border border-[#e7e1d5] bg-white p-4 shadow-xl sm:-left-6"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#b91c1c] text-white shadow-sm font-bold text-lg">
+                    💻
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-serif text-sm font-bold text-[#1c1917]">
+                      SDE I @ VassarDigital.ai
+                    </span>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#b91c1c]">
+                      Full-Stack &amp; Applied AI/ML
+                    </span>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>
-      
-      {/* Wave animation utility */}
-      <style>{`
-        @keyframes wave {
-          0% { transform: rotate( 0.0deg) }
-          10% { transform: rotate(14.0deg) }
-          20% { transform: rotate(-8.0deg) }
-          30% { transform: rotate(14.0deg) }
-          40% { transform: rotate(-4.0deg) }
-          50% { transform: rotate(10.0deg) }
-          60% { transform: rotate( 0.0deg) }
-          100% { transform: rotate( 0.0deg) }
-        }
-      `}</style>
     </section>
   );
 }
