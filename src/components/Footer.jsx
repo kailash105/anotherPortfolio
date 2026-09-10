@@ -1,41 +1,7 @@
-import React from "react";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
-
+import { Link } from "react-router-dom";
+import { ArrowUp, ArrowUpRight, Pause, Play } from "lucide-react";
+import { useMotionPreference } from "./Motion";
 export default function Footer() {
-  return (
-    <footer className="border-t border-[#292524] bg-[#1c1917] py-10 font-sans text-[#a8a29e]">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
-        <p className="font-mono text-xs font-semibold">
-          © {new Date().getFullYear()} Kailash Khadarabad — Software Development Engineer
-        </p>
-        <div className="flex items-center space-x-5">
-          <a
-            href="mailto:kailashkbc2@gmail.com"
-            aria-label="Email"
-            className="transition-colors hover:text-[#fca5a5]"
-          >
-            <FaEnvelope size={18} />
-          </a>
-          <a
-            href="https://github.com/kailash105"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="transition-colors hover:text-[#fca5a5]"
-          >
-            <FaGithub size={18} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/khadarabad-kailash/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="transition-colors hover:text-[#fca5a5]"
-          >
-            <FaLinkedin size={18} />
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
+  const { paused, reduced, systemReduced, toggle } = useMotionPreference();
+  return <footer className="site-footer"><div className="section-shell"><div className="footer-top"><Link to="/" className="wordmark">kailash<span className="wordmark-dot">.</span></Link><p>Thoughtful code. A human touch.</p><button type="button" className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}>Back to top <ArrowUp size={16} /></button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Kailash Khadarabad</span><div><a href="https://github.com/kailash105" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={12} /></a><a href="https://www.linkedin.com/in/khadarabad-kailash/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={12} /></a><button onClick={toggle} type="button" disabled={systemReduced} title={systemReduced ? "Reduced motion follows your device preference" : undefined} aria-pressed={paused} aria-label={systemReduced ? "Animations disabled by your device preference" : paused ? "Resume animations" : "Pause animations"}>{reduced ? <Play size={12} /> : <Pause size={12} />} Motion {reduced ? "off" : "on"}</button></div><span className="footer-note">DESIGNED WITH INTENT. BUILT WITH REACT.</span></div></div></footer>;
 }

@@ -1,187 +1,43 @@
-import React, { useState } from "react";
-import { Mail, Phone, MapPin, Github, Linkedin, Send } from "lucide-react";
-import { motion } from "framer-motion";
-
-const SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbyF92v8IY_xu2HAr3Wve8zNm9x5B61gRhpaUgNY0jmUfd4fsAeoplpFMkCxkusvTQU/exec";
-
-export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-
-  return (
-    <section
-      id="contact"
-      className="relative flex min-h-screen items-center justify-center bg-[#f5f0e6] px-6 py-20 font-sans text-[#1c1917] sm:py-32"
-    >
-      <div className="relative z-10 w-full max-w-6xl">
-        <div className="grid gap-10 rounded-[2.5rem] border border-[#e7e1d5] bg-white p-8 shadow-[0_20px_50px_-15px_rgba(28,25,23,0.08)] sm:p-12 md:grid-cols-12 md:gap-12 md:p-16">
-          {/* Left Column - Contact Form */}
-          <div className="md:col-span-7">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-10 bg-[#b91c1c]" />
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#b91c1c]">
-                Get In Touch
-              </span>
-            </div>
-
-            <motion.h2
-              className="font-serif text-4xl font-extrabold leading-tight tracking-tight text-[#1c1917] sm:text-5xl"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              Let&apos;s build something <br />
-              <span className="text-[#b91c1c] italic">intelligent together.</span>
-            </motion.h2>
-
-            <p className="mt-4 mb-8 text-sm leading-relaxed text-[#57534e] sm:text-base">
-              Interested in full-time SDE roles, AI/ML engineering, or technical collaboration? Send a message and I&apos;ll get back to you promptly.
-            </p>
-
-            {/* Hidden iframe for form submission */}
-            <iframe
-              name="hidden_iframe"
-              style={{ display: "none" }}
-              onLoad={() => setSubmitted(true)}
-              title="hidden_iframe"
-            />
-
-            <form
-              action={SCRIPT_URL}
-              method="POST"
-              target="hidden_iframe"
-              onSubmit={() => setSubmitted(false)}
-              className="space-y-4"
-            >
-              <div>
-                <label className="mb-1.5 block font-mono text-xs font-bold uppercase tracking-wider text-[#57534e]">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="e.g. Alex Morgan"
-                  required
-                  className="w-full rounded-xl border border-[#e2d8c7] bg-[#fbf9f5] px-4 py-3 font-sans text-sm text-[#1c1917] placeholder-[#a8a29e] transition-all focus:border-[#b91c1c] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-mono text-xs font-bold uppercase tracking-wider text-[#57534e]">
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="e.g. alex@company.com"
-                  required
-                  className="w-full rounded-xl border border-[#e2d8c7] bg-[#fbf9f5] px-4 py-3 font-sans text-sm text-[#1c1917] placeholder-[#a8a29e] transition-all focus:border-[#b91c1c] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-mono text-xs font-bold uppercase tracking-wider text-[#57534e]">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  placeholder="Tell me about the role, project, or opportunity..."
-                  required
-                  className="w-full rounded-xl border border-[#e2d8c7] bg-[#fbf9f5] px-4 py-3 font-sans text-sm text-[#1c1917] placeholder-[#a8a29e] transition-all focus:border-[#b91c1c] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1c1917] px-8 py-4 font-sans text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all hover:bg-[#b91c1c] hover:shadow-lg sm:w-auto"
-              >
-                <Send size={15} /> Send Message
-              </button>
-
-              {submitted && (
-                <p className="mt-4 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 font-mono text-xs font-semibold text-[#166534]">
-                  ✨ Thank you! Your message has been sent successfully.
-                </p>
-              )}
-            </form>
-          </div>
-
-          {/* Right Column - Contact Details */}
-          <div className="flex flex-col justify-between border-t border-[#f0e8db] pt-10 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-10">
-            <div className="space-y-8">
-              <div>
-                <h3 className="font-serif text-2xl font-bold text-[#1c1917]">
-                  Direct Contact
-                </h3>
-                <div className="mt-4 space-y-3 font-sans text-sm text-[#57534e]">
-                  <p className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#fee2e2] bg-[#fef2f2] text-[#b91c1c]">
-                      <Mail size={16} />
-                    </span>
-                    <a
-                      href="mailto:kailashkbc2@gmail.com"
-                      className="font-semibold text-[#1c1917] transition-colors hover:text-[#b91c1c]"
-                    >
-                      kailashkbc2@gmail.com
-                    </a>
-                  </p>
-                  <p className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#fee2e2] bg-[#fef2f2] text-[#b91c1c]">
-                      <Phone size={16} />
-                    </span>
-                    <span className="font-semibold text-[#1c1917]">
-                      +91 79954 38218
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#fee2e2] bg-[#fef2f2] text-[#b91c1c]">
-                      <MapPin size={16} />
-                    </span>
-                    <span className="font-semibold text-[#1c1917]">
-                      Hyderabad, Telangana, India
-                    </span>
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-xl font-bold text-[#1c1917]">
-                  Professional Networks
-                </h3>
-                <div className="mt-4 flex items-center gap-3">
-                  <a
-                    href="https://www.linkedin.com/in/khadarabad-kailash/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e7e1d5] bg-[#fbf9f5] text-[#1c1917] transition-all hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin size={18} />
-                  </a>
-                  <a
-                    href="https://github.com/kailash105"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e7e1d5] bg-[#fbf9f5] text-[#1c1917] transition-all hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"
-                    aria-label="GitHub"
-                  >
-                    <Github size={18} />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-[#f0e8db] pt-6 font-mono text-xs text-[#78716c]">
-              <p>Designed &amp; Built by</p>
-              <p className="font-serif text-sm font-bold text-[#1c1917]">
-                Kailash Khadarabad
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, Github, Linkedin, LoaderCircle, MapPin, Send } from "lucide-react";
+import { Reveal } from "../components/Motion";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyF92v8IY_xu2HAr3Wve8zNm9x5B61gRhpaUgNY0jmUfd4fsAeoplpFMkCxkusvTQU/exec";
+const email = "kailashkbc2@gmail.com";
+export default function Contact({ embedded = false }) {
+  const [status, setStatus] = useState("idle");
+  const [copied, setCopied] = useState(false);
+  const controller = useRef(null);
+  const copyTimer = useRef(null);
+  useEffect(() => () => { controller.current?.abort(); window.clearTimeout(copyTimer.current); }, []);
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText(email); setCopied(true); window.clearTimeout(copyTimer.current); copyTimer.current = window.setTimeout(() => setCopied(false), 2400); }
+    catch { setCopied(false); }
+  }
+  async function submit(event) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    if (!String(data.get("name")).trim() || !String(data.get("message")).trim()) { setStatus("invalid"); return; }
+    setStatus("sending");
+    controller.current = new AbortController();
+    const timer = window.setTimeout(() => controller.current?.abort(), 15000);
+    try {
+      const response = await fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(data), signal: controller.current.signal });
+      const text = await response.text();
+      let result;
+      try { result = JSON.parse(text); } catch { result = null; }
+      const confirmed = result?.result === "success" || result?.status === "success" || result?.success === true || text.trim().toLowerCase() === "success";
+      if (!response.ok || !confirmed) throw new Error("Unconfirmed response");
+      setStatus("success");
+      form.reset();
+    } catch { setStatus("error"); }
+    finally { window.clearTimeout(timer); }
+  }
+  const Tag = embedded ? "section" : "main";
+  const Heading = embedded ? "h2" : "h1";
+  return <Tag id={embedded ? "contact" : "main-content"} className={`contact-section ${embedded ? "" : "contact-page"}`}><div className="section-shell section-space"><Reveal className="contact-heading"><p className="eyebrow"><span>06 /</span> THE NEXT GOOD THING STARTS WITH A HELLO</p><Heading>Let’s make<br /><em>something matter.</em><ArrowUpRight className="contact-heading-arrow" strokeWidth={0.8} /></Heading></Reveal>
+    <div className="contact-grid"><Reveal className="contact-copy"><p>Have a project, a role, or an interesting problem?<br />I’d love to hear what you’re thinking.</p><div className="email-row"><a href={`mailto:${email}`}>{email}</a><button type="button" onClick={copyEmail} aria-label={copied ? "Email copied" : "Copy email address"}>{copied ? <Check size={18} /> : <Copy size={18} />}</button></div><span className="copy-status mono" role="status">{copied ? "EMAIL COPIED" : ""}</span><div className="contact-location"><MapPin size={17} /><span>Hyderabad, Telangana, India</span></div><a href="tel:+917995438218" className="contact-phone">+91 79954 38218 <ArrowUpRight size={13} /></a><div className="contact-socials"><a href="https://github.com/kailash105" target="_blank" rel="noopener noreferrer"><Github size={17} /> GitHub <ArrowUpRight size={15} /></a><a href="https://www.linkedin.com/in/khadarabad-kailash/" target="_blank" rel="noopener noreferrer"><Linkedin size={17} /> LinkedIn <ArrowUpRight size={15} /></a></div></Reveal>
+      <Reveal delay={0.1}><form className="contact-form" onSubmit={submit}><div className="form-row"><div><label htmlFor="contact-name">YOUR NAME</label><input id="contact-name" name="name" autoComplete="name" placeholder="Alex Morgan" required maxLength={120} disabled={status === "sending"} /></div><div><label htmlFor="contact-email">EMAIL ADDRESS</label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="alex@company.com" required maxLength={254} disabled={status === "sending"} /></div></div><label htmlFor="contact-message">WHAT ARE YOU THINKING?</label><textarea id="contact-message" name="message" placeholder="A little about your project or opportunity…" rows={3} required minLength={10} maxLength={5000} disabled={status === "sending"} /><div className="form-bottom"><span>No perfect brief needed.<br />Just start a conversation.</span><button className="button button-accent" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}{status === "sending" ? <LoaderCircle className="spinner" size={17} /> : <Send size={17} />}</button></div><div className={`form-status ${status}`} aria-live="polite" role="status">{status === "success" && "Message received. Thanks for reaching out!"}{status === "invalid" && "Please enter your name and a message."}{status === "error" && <>I couldn’t confirm delivery. Please <a href={`mailto:${email}`}>email me directly</a> to make sure we connect.</>}</div></form></Reveal>
+    </div></div></Tag>;
 }

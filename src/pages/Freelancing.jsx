@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { ArrowLeft, ExternalLink, ShieldCheck, Zap, Layers } from "lucide-react";
 
 const freelanceProjects = [
@@ -30,7 +30,7 @@ const freelanceProjects = [
 
 export default function Freelancing() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#fbf9f5] px-6 pb-32 pt-32 font-sans text-[#1c1917] md:px-12">
+    <main id="main-content" className="legacy-page relative min-h-screen overflow-hidden bg-[#fbf9f5] px-6 pb-32 pt-32 font-sans text-[#1c1917] md:px-12">
       <div className="mx-auto max-w-6xl">
         <Link
           to="/projects"
@@ -40,7 +40,7 @@ export default function Freelancing() {
         </Link>
 
         <header className="mb-20">
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
@@ -52,12 +52,12 @@ export default function Freelancing() {
             <p className="mt-6 max-w-2xl text-xl font-medium leading-relaxed text-[#57534e]">
               Delivering high-impact full-stack software solutions through technical excellence, clean code, and practical architecture.
             </p>
-          </motion.div>
+          </Motion.div>
         </header>
 
         <div className="grid grid-cols-1 gap-10">
           {freelanceProjects.map((project) => (
-            <motion.div
+            <Motion.div
               key={project.id}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -104,7 +104,7 @@ export default function Freelancing() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
 
@@ -127,6 +127,6 @@ export default function Freelancing() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

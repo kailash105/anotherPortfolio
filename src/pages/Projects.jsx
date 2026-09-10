@@ -1,90 +1,22 @@
-import React from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
+import { motion as Motion } from "framer-motion";
 import { projects } from "../data/projects";
-import ProjectMedia from "../components/ProjectMedia";
-
+import { ProjectCard } from "../components/FeaturedProjects";
+import { Reveal, useMotionPreference } from "../components/Motion";
+const filters = ["All work", "AI & ML", "Full-stack", "Client work"];
+const categories = { "AI & ML": [1, 2, 4, 7], "Full-stack": [1, 3, 5, 6, 7], "Client work": [3, 7] };
 export default function Projects() {
-  return (
-    <main className="relative min-h-screen overflow-hidden bg-[#fbf9f5] px-6 py-32 font-sans text-[#1c1917] md:px-12">
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <header className="mb-16 max-w-4xl md:mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
-          >
-            <div className="mb-4 flex items-center gap-2">
-              <Sparkles className="text-[#b91c1c]" size={20} />
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#b91c1c]">
-                Project Archive
-              </span>
-            </div>
-            <h1 className="font-serif text-5xl font-extrabold leading-[1.05] tracking-tight text-[#1c1917] md:text-7xl">
-              Engineering <span className="text-[#b91c1c]">showcase.</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-[#57534e]">
-              Selected enterprise software systems, visual AI pipeline tools, predictive telemetry platforms, and deep learning projects.
-            </p>
-          </motion.div>
-        </header>
-
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="group flex h-full flex-col overflow-hidden rounded-[2.25rem] border border-[#e7e1d5] bg-white shadow-soft-card transition-all duration-500 hover:-translate-y-1 hover:border-[#b91c1c]/40 hover:shadow-hover-card"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#f5f0e6]">
-                <ProjectMedia
-                  project={project}
-                  className="transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex grow flex-col p-8 md:p-10">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#b91c1c]">
-                    PROJECT {project.number}
-                  </span>
-                  <span className="rounded-full border border-[#e2d8c7] bg-[#f8f4ec] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#57534e]">
-                    {project.category}
-                  </span>
-                </div>
-
-                <h2 className="font-serif text-3xl font-bold tracking-tight text-[#1c1917] transition-colors group-hover:text-[#b91c1c]">
-                  {project.title}
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#57534e]">
-                  {project.desc}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.techStack.slice(0, 5).map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-[#e7e1d5] bg-[#f8f4ec] px-3 py-1 font-mono text-[11px] font-semibold text-[#44403c]"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-
-                <Link
-                  to={`/projects/${project.slug}`}
-                  className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#1c1917] transition-colors hover:text-[#b91c1c]"
-                >
-                  View System Details <ArrowUpRight size={17} />
-                </Link>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
-    </main>
-  );
+  const [filter, setFilter] = useState("All work");
+  const [query, setQuery] = useState("");
+  const { reduced } = useMotionPreference();
+  const visible = projects.filter(project => (filter === "All work" || categories[filter].includes(project.id)) && `${project.title} ${project.desc} ${project.techStack.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase()));
+  return <main id="main-content" className="section-shell archive-page"><Reveal className="page-heading"><p className="eyebrow">THE PROJECT ARCHIVE</p><h1>Ideas turned into<br /><em>working things.</em></h1><div className="page-heading-bottom"><p>Full-stack products, intelligent systems, and a few experiments along the way.</p><Link to="/freelancing" className="text-link">Client engagements <ArrowUpRight size={17} /></Link></div></Reveal>
+    <div className="project-controls"><div className="project-filters" aria-label="Filter projects">{filters.map(item => <button key={item} type="button" aria-pressed={filter === item} className={filter === item ? "selected" : ""} onClick={() => setFilter(item)}>{item}{item === "All work" && <span>{projects.length}</span>}</button>)}</div><div className="search-field"><Search size={17} /><input type="search" aria-label="Search projects" placeholder="Search projects or tools…" value={query} onChange={event => setQuery(event.target.value)} />{query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")}><X size={16} /></button>}</div></div>
+    <p className="result-count mono" role="status">{visible.length} PROJECT{visible.length === 1 ? "" : "S"}</p>
+    <Motion.div key={`${filter}-${query}`} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} className="projects-grid">{visible.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</Motion.div>
+    {!visible.length && <div className="empty-state"><Search size={32} /><h2>No projects found.</h2><p>Try a different technology or a broader search.</p><button type="button" className="button button-primary" onClick={() => { setFilter("All work"); setQuery(""); }}>Reset filters <X size={16} /></button></div>}
+    <div className="archive-cta"><h2>Have something <em>in mind?</em></h2><Link to="/#contact" className="button button-primary">Let’s build it <ArrowUpRight size={18} /></Link></div>
+  </main>;
 }

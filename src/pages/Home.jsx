@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Asterisk } from "lucide-react";
 import Hero from "../components/Hero";
 import FeaturedProjects from "../components/FeaturedProjects";
 import About from "../components/About";
@@ -8,46 +7,7 @@ import Experience from "../components/Experience";
 import Research from "../components/Research";
 import Credentials from "../components/Credentials";
 import Contact from "./Contact";
-import Footer from "../components/Footer";
-
 export default function Home() {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (!hash) return;
-    const target = document.querySelector(hash);
-    const timeout = window.setTimeout(() => target?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-    return () => window.clearTimeout(timeout);
-  }, [hash]);
-
-  return (
-    <main className="relative min-h-screen overflow-hidden">
-      {/* 🏁 Hero Section */}
-      <Hero />
-
-      {/* 💼 Experience */}
-      <Experience />
-
-      {/* 🎞️ Featured Projects */}
-      <FeaturedProjects />
-
-      {/* 📚 Research */}
-      <Research />
-
-      {/* 💡 Skills */}
-      <Skills />
-
-      {/* 👤 About */}
-      <About />
-
-      {/* 🏅 Credentials */}
-      <Credentials />
-
-      {/* ✉️ Contact Section */}
-      <Contact />
-
-      {/* ⚓ Footer */}
-      <Footer />
-    </main>
-  );
+  const disciplines = ["FULL-STACK ENGINEERING", "APPLIED AI & ML", "THOUGHTFUL INTERFACES", "RESEARCH & CURIOSITY"];
+  return <main id="main-content"><Hero /><div className="discipline-strip" aria-label={disciplines.join(", ")}><div className="marquee-track" aria-hidden="true">{[0, 1].map(copy => <div className="marquee-group" key={copy}>{disciplines.map(item => <span key={item}>{item}<Asterisk size={23} /></span>)}</div>)}</div></div><FeaturedProjects /><About /><Experience /><Skills /><Research /><Credentials /><Contact embedded /></main>;
 }

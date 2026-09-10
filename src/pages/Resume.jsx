@@ -1,12 +1,12 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Award, Briefcase, Download, GraduationCap, Mail, MapPin, ScrollText } from "lucide-react";
 import { credentials, experience, researchPublications, skillCategories } from "../data/portfolio";
 
 export default function Resume() {
   return (
-    <main className="min-h-screen bg-[#fbf9f5] px-6 pb-20 pt-28 font-sans text-[#1c1917] sm:pt-36">
-      <motion.section
+    <main id="main-content" className="legacy-page min-h-screen bg-[#fbf9f5] px-6 pb-20 pt-28 font-sans text-[#1c1917] sm:pt-36">
+      <Motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -201,7 +201,7 @@ export default function Resume() {
             </section>
           </aside>
         </div>
-      </motion.section>
+      </Motion.section>
     </main>
   );
 }
