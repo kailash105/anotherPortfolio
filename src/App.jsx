@@ -11,6 +11,7 @@ import Freelancing from "./pages/Freelancing";
 import Footer from "./components/Footer";
 import { MotionProvider, useMotionPreference } from "./components/Motion";
 import { projects } from "./data/portfolio";
+import { routes, seo } from "../site.config.js";
 
 function RouteEffects() {
   const location = useLocation();
@@ -40,12 +41,23 @@ function RouteEffects() {
   }, [location.key]);
   useEffect(() => {
     const project = projects.find(item => location.pathname === `/projects/${item.slug}`);
-    const titles = { "/": "Kailash Khadarabad | Full-Stack & Applied AI Engineer", "/projects": "Selected Work | Kailash Khadarabad", "/resume": "Résumé | Kailash Khadarabad", "/contact": "Let’s Talk | Kailash Khadarabad", "/freelancing": "Client Engagements | Kailash Khadarabad" };
-    const description = project?.summary || "Thoughtful code. Intelligent experiences. Explore Kailash Khadarabad’s work in full-stack engineering, applied AI, and machine learning research.";
-    document.title = project ? `${project.title} | Kailash Khadarabad` : titles[location.pathname] || "Page Not Found | Kailash Khadarabad";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    const route = routes.find(item => item.path === location.pathname);
+    const known = Boolean(project || route);
+    const title = project ? `${project.title} — ${project.category} | Kailash Khadarabad` : route?.title || "Page Not Found | Kailash Khadarabad";
+    const description = project ? `${project.summary} Built with ${project.techStack.join(", ")}.` : route?.description || seo.defaultDescription;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const origin = canonical ? new URL(canonical.href).origin : window.location.origin;
+    const url = `${origin}${location.pathname}`;
+    document.title = title;
+    const set = (selector, value) => document.querySelector(selector)?.setAttribute("content", value);
+    set('meta[name="description"]', description);
+    set('meta[property="og:title"]', title);
+    set('meta[name="twitter:title"]', title);
+    set('meta[property="og:description"]', description);
+    set('meta[name="twitter:description"]', description);
+    set('meta[property="og:url"]', url);
+    set('meta[name="robots"]', known ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" : "noindex");
+    canonical?.setAttribute("href", url);
   }, [location.pathname]);
   return null;
 }
