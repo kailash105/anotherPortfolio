@@ -336,3 +336,81 @@ export const verifiedStats = [
   { value: "95%", label: "Agro-AURA test accuracy" },
   { value: "SDE I", label: "Production engineering" },
 ];
+
+export const aiCapabilities = [
+  {
+    key: "llm",
+    title: "LLM Applications & Agents",
+    summary:
+      "Conversational assistants and tool-using workflows that capture context across turns, return structured output and hand off to real systems.",
+    proof: "AI client-interaction chatbot · email automation",
+    stack: ["OpenAI API", "Claude", "Gemini", "Ollama", "LangChain"],
+  },
+  {
+    key: "rag",
+    title: "RAG & Semantic Search",
+    summary:
+      "Retrieval-augmented generation over private data: chunking, embeddings, vector search and grounded answers with citations instead of guesses.",
+    proof: "Semantic search · vector databases",
+    stack: ["LlamaIndex", "Chroma", "Pinecone", "Hugging Face", "FastAPI"],
+  },
+  {
+    key: "evals",
+    title: "Prompt Engineering & Evals",
+    summary:
+      "Designing, testing and iterating prompts against product requirements, and measuring model responses so quality improves release over release.",
+    proof: "6 months as Prompt Engineer at INNOVYASA",
+    stack: ["Prompt design", "Response evaluation", "Structured outputs", "Guardrails"],
+  },
+  {
+    key: "workflow",
+    title: "AI Workflow Orchestration",
+    summary:
+      "Node-based pipelines for composing AI and automation steps, with dependency analysis and DAG validation before anything executes.",
+    proof: "AI Workflow Builder",
+    stack: ["React Flow", "Python", "FastAPI", "MongoDB"],
+  },
+  {
+    key: "vision",
+    title: "Computer Vision & Deep Learning",
+    summary:
+      "CNN models trained with transfer learning and augmentation, then served behind an API so predictions are usable, not just notebook results.",
+    proof: "Agro-AURA · 95% test accuracy on 15K+ images",
+    stack: ["TensorFlow", "Keras", "PyTorch", "VGG16", "Flask"],
+  },
+  {
+    key: "security",
+    title: "Machine Learning for Security",
+    summary:
+      "Peer-reviewed research applying ML to phishing URL detection and hardware Trojan localisation in Verilog designs.",
+    proof: "2 IEEE publications · 2026",
+    stack: ["scikit-learn", "Graph analysis", "Feature engineering", "Benchmarking"],
+  },
+];
+
+export const faqs = [
+  {
+    q: "Who is Kailash Khadarabad?",
+    a: "Kailash Khadarabad is an AI Engineer and Software Development Engineer based in Hyderabad, India. He builds LLM-powered applications, applied machine learning systems and production full-stack web apps, and currently works as an SDE I at VassarDigital.ai.",
+  },
+  {
+    q: "What does Kailash build as an AI Engineer?",
+    a: "LLM applications and conversational agents, retrieval-augmented generation (RAG) and semantic search, prompt engineering and response evaluation, visual AI workflow pipelines, and deep learning models for computer vision — taken from prototype to a working API and interface.",
+  },
+  {
+    q: "Which AI and LLM tools does he work with?",
+    a: "OpenAI, Claude and Gemini APIs, Ollama for local models, LangChain and LlamaIndex, Hugging Face Transformers, vector databases such as Chroma and Pinecone, plus TensorFlow, Keras, PyTorch and scikit-learn, served with Python, FastAPI and Flask.",
+  },
+  {
+    q: "Has Kailash published AI or machine learning research?",
+    a: "Yes. He has two IEEE-published papers from 2026: an empirical assessment of machine learning methods for malicious and phishing URL detection (ICDSAAI 2026), and hardware Trojan detection and localisation in Verilog designs (ICEARS 2026).",
+  },
+  {
+    q: "What AI certifications does he hold?",
+    a: "IBM Artificial Intelligence & Machine Learning Graduate (450 hours), Oracle Cloud Infrastructure 2024 Generative AI Certified Professional, Google Cloud's Develop GenAI Apps with Gemini and Streamlit, and GitHub Foundations.",
+  },
+  {
+    q: "How can I work with Kailash?",
+    a: "Use the contact form on this site, email kailashkbc2@gmail.com, or connect on LinkedIn. He is happy to talk about AI engineering roles, LLM and full-stack projects, and research collaborations.",
+  },
+];

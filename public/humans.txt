@@ -1,0 +1,10 @@
+/* TEAM */
+Engineer: Kailash Khadarabad
+Role: AI Engineer & Full-Stack Software Engineer
+Location: Hyderabad, India
+GitHub: https://github.com/kailash105
+LinkedIn: https://www.linkedin.com/in/khadarabad-kailash/
+
+/* SITE */
+Standards: HTML5, CSS3, schema.org JSON-LD, llms.txt
+Components: React, Vite, Framer Motion, Tailwind CSS

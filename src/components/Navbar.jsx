@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion as Motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useMotionPreference } from "./Motion";
-const navigation = [{ label: "Work", id: "projects" }, { label: "About", id: "about" }, { label: "Experience", id: "experience" }, { label: "Research", id: "research" }];
+const navigation = [{ label: "Work", id: "projects" }, { label: "AI", id: "ai" }, { label: "About", id: "about" }, { label: "Experience", id: "experience" }, { label: "Research", id: "research" }];
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -43,13 +43,13 @@ export default function Navbar() {
   return <header className="site-header">
     <Motion.div className="reading-progress" style={{ scaleX: reduced ? scrollYProgress : progress }} />
     <nav className="nav-inner section-shell" aria-label="Primary navigation">
-      <Link to="/" className="wordmark" aria-label="Kailash, home" onClick={() => setIsOpen(false)}>kailash<span className="wordmark-dot">.</span><span className="wordmark-caption">ENGINEER & MAKER</span></Link>
+      <Link to="/" className="wordmark" aria-label="Kailash, home" onClick={() => setIsOpen(false)}>kailash<span className="wordmark-dot">.</span><span className="wordmark-caption">AI ENGINEER</span></Link>
       <div className="desktop-nav">{navigation.map(item => <Link key={item.id} to={`/#${item.id}`} className={(location.pathname === "/" && active === item.id) || (item.id === "projects" && location.pathname.startsWith("/projects")) ? "active" : ""}>{item.label}</Link>)}<Link to="/resume" className={location.pathname === "/resume" ? "active" : ""}>Résumé</Link></div>
       <Link to="/#contact" className="nav-contact">Let’s talk <ArrowUpRight size={16} /></Link>
       <button ref={menuButton} className="menu-toggle" type="button" aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen} aria-controls="mobile-navigation" onClick={() => setIsOpen(value => !value)}>{isOpen ? <X /> : <Menu />}</button>
     </nav>
     <AnimatePresence>{isOpen && <Motion.div ref={menu} id="mobile-navigation" className="mobile-navigation" initial={{ opacity: 0, y: reduced ? 0 : -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -12 }} transition={{ duration: reduced ? 0 : 0.2 }}>
-      {[...navigation, { label: "Résumé", route: "/resume" }, { label: "Let’s talk", id: "contact" }].map((item, index) => <Link key={item.label} to={item.route || `/#${item.id}`} onClick={() => setIsOpen(false)}><span className="mono">0{index + 1}</span>{item.label}<ArrowUpRight size={24} /></Link>)}<p className="mono">Based in Hyderabad. Building for the web.</p>
+      {[...navigation, { label: "Résumé", route: "/resume" }, { label: "Let’s talk", id: "contact" }].map((item, index) => <Link key={item.label} to={item.route || `/#${item.id}`} onClick={() => setIsOpen(false)}><span className="mono">0{index + 1}</span>{item.label}<ArrowUpRight size={24} /></Link>)}<p className="mono">Based in Hyderabad. Building AI for the web.</p>
     </Motion.div>}</AnimatePresence>
   </header>;
 }
